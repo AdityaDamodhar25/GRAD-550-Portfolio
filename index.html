@@ -135,6 +135,13 @@ td.c { text-align: center; }
 .site-footer { border-top: 1px solid var(--rule); padding: 2rem 0 3rem; color: var(--muted); font-size: .92rem; }
 .site-footer p { margin: .35rem 0; }
 
+.why { background: var(--sand); border-left: 6px solid var(--accent); padding: .9rem 1.25rem; border-radius: 0 8px 8px 0; margin: 0 0 1.5rem; }
+.why p { margin: 0; max-width: 72ch; }
+.video { margin: 1rem 0 1.75rem; max-width: 46rem; }
+.video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; border-radius: 8px; }
+.video figcaption { font-size: .95rem; color: var(--muted); margin-top: .5rem; }
+.note { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: .8rem 1.1rem; margin: 1rem 0 0; }
+
 @media print {
   .site-nav, .skip-link, .copy-btn, .copy-status, .to-top { display: none; }
   details { border: 0; }
@@ -202,6 +209,9 @@ td.c { text-align: center; }
 <section id="outcomes" aria-labelledby="outcomes-h">
   <h2 id="outcomes-h">Learning outcomes</h2>
   <p class="section-intro">Four outcomes, each a step up from the last: name it, define it, break it, prove it.</p>
+  <div class="why">
+    <p><span class="label">Why this is here.</span> The outcomes are where the course design starts. They climb in the order my teaching philosophy describes: the net starts low, with naming and defining, and rises to breaking and proving. Every activity on this site was built backwards from them, and the table below shows where each one is practised.</p>
+  </div>
   <p>By the end of the course, students will be able to:</p>
   <ol class="cards">
     <li class="card"><h3><span class="num" aria-hidden="true">1</span><span class="sr-only">Outcome 1: </span>Name it</h3><p>Define the core terms of symmetric-key cryptography, including plaintext, ciphertext, key, key space, nonce, initialization vector, adversary, uniform distribution and negligible function, and match each to an example.</p></li>
@@ -230,6 +240,9 @@ td.c { text-align: center; }
 <section id="syllabus" aria-labelledby="syllabus-h">
   <h2 id="syllabus-h">Syllabus highlights</h2>
   <p class="section-intro">The parts of the syllabus that change most when a mathematical course moves online, written to students.</p>
+  <div class="why">
+    <p><span class="label">Why this is here.</span> In a classroom, students learn how a course works by watching it. Online, every expectation has to be written down. These sections show how I set up the conditions for learning before the first week starts: predictable communication, help at different times of day, clear rules on tools and AI, and accessibility from the start.</p>
+  </div>
   <ul class="cards">
     <li class="card">
       <h3>What you will need</h3>
@@ -276,14 +289,30 @@ td.c { text-align: center; }
   <dl class="glance">
     <div><dt>Outcomes</dt><dd>Outcome 1 (primary); Outcome 2 through the written question</dd></div>
     <div><dt>When</dt><dd>Early in the term</dd></div>
-    <div><dt>Time</dt><dd>About 3 hours, spread over a few days</dd></div>
+    <div><dt>Time</dt><dd>About 3 to 3.5 hours, spread over a few days</dd></div>
     <div><dt>Points</dt><dd>32: completion credit, auto-graded items and one short essay</dd></div>
-    <div><dt>Tools</dt><dd>Canvas quizzes, Perusall, Proctorio (post-quiz only)</dd></div>
+    <div><dt>Tools</dt><dd>Introduction video, a one-time pad generator, Canvas quizzes, Perusall, Proctorio (post-quiz only)</dd></div>
   </dl>
+  <div class="why">
+    <p><span class="label">Why this is here.</span> This is where my philosophy's idea of lowering the net is most visible. Students meet formal security for the first time through a hands-on task, an ungraded quiz and a shared reading, so mistakes cost nothing and growth is easy to see. The introduction video adds the instructor presence that an online student would otherwise miss.</p>
+  </div>
+
+  <h3 id="formative-video-h">Multimedia: introduction video</h3>
+  <p>A short video from me opens the week. It explains the purpose of the activity and walks through the steps. In the live course, it sits at the top of the week's module in Canvas.</p>
+  <figure class="video" aria-labelledby="formative-video-cap">
+    <video controls preload="metadata" playsinline>
+      <source src="formative-video.mp4" type="video/mp4">
+      <p>Your browser cannot play this video. <a href="formative-video.mp4">Download the video (MP4, 17 MB)</a>.</p>
+    </video>
+    <figcaption id="formative-video-cap">Introduction to the one-time pad activity, 2 minutes 40 seconds. Captions are shown on screen. <a href="formative-video.mp4" download>Download the video (MP4, 17 MB)</a>.</figcaption>
+  </figure>
+
 
   <div class="design">
     <h3>Design choices</h3>
     <ul>
+      <li>A short video from me opens the week, so students hear the purpose and the steps from their instructor and not only from a page.</li>
+      <li>A hands-on task comes between the pre-quiz and the reading, so the formal definitions have a concrete experience to attach to.</li>
       <li>Every post-quiz item mirrors a pre-quiz item with new numbers, so growth can be seen concept by concept, by the student and by me.</li>
       <li>The pre-quiz counts only for completion. Guessing is expected, which keeps the first contact with formal definitions low-stakes.</li>
       <li>The chapter is read in Perusall, where students annotate passages and answer each other's questions, so nobody reads alone.</li>
@@ -295,7 +324,9 @@ td.c { text-align: center; }
 
   <h3>How it works</h3>
   <ol class="steps">
+    <li><strong class="label">Watch the introduction video.</strong> <span class="time">3 minutes.</span> The purpose of the week and how the steps fit together.</li>
     <li><strong class="label">Take the pre-quiz.</strong> <span class="time">20 minutes.</span> A short quiz, not proctored, taken before reading anything. In the live course, learners take it directly in Canvas. Full credit for an honest attempt.</li>
+    <li><strong class="label">Make and use a one-time pad.</strong> <span class="time">15 minutes, ungraded.</span> Generate a short alphabetic key with John Walker's <a href="https://www.fourmilab.ch/onetime/otpjs.html">One-Time Pad Generator</a>, or make one by rolling dice or flipping coins. Encrypt a short word by shifting each letter by the matching key letter (A shifts by 0, B by 1, and so on), as in the Vigenère cipher, but with a key as long as the message that is used only once. Optionally, post your ciphertext on the Q&amp;A board and see whether anyone can guess your word without the key.</li>
     <li><strong class="label">Read and annotate Chapter 1 in Perusall.</strong> <span class="time">60 to 75 minutes.</span> Sections 1.1 to 1.6 of The Joy of Cryptography. In the live course, learners open the reading in Perusall directly from Canvas. Leave at least four annotations tied to the focus questions, and answer at least one classmate's question.</li>
     <li><strong class="label">Work through the review page.</strong> <span class="time">30 to 45 minutes.</span> Focus questions for each section and three common misconceptions.</li>
     <li><strong class="label">Run the Proctorio check.</strong> <span class="time">5 minutes.</span> A practice quiz, taken directly in Canvas in the live course, confirms the camera and browser work. A technical problem never costs points.</li>
@@ -464,6 +495,9 @@ td.c { text-align: center; }
     <div><dt>Writing</dt><dd>One 250-word analysis and four 50-word reviews</dd></div>
     <div><dt>Points</dt><dd>10</dd></div>
   </dl>
+  <div class="why">
+    <p><span class="label">Why this is here.</span> Online, community has to be designed. This activity builds it from the adversarial thinking at the heart of cryptography: students review each other's work as security reviewers would, and every reply has to take a position and defend it.</p>
+  </div>
 
   <div class="design">
     <h3>Design choices</h3>
@@ -535,6 +569,9 @@ td.c { text-align: center; }
     <div><dt>Format</dt><dd>Three asynchronous stages with anonymous peer review. No exam, no proctoring.</dd></div>
     <div><dt>Points</dt><dd>100</dd></div>
   </dl>
+  <div class="why">
+    <p><span class="label">Why this is here.</span> This is the net at its highest. In place of an exam, students practise the habit my philosophy names as the goal of the course: asking of any claim what it actually guarantees and how it could fail. Here the claim is a confident proof written by an AI tool.</p>
+  </div>
 
   <div class="design">
     <h3>Design choices</h3>
@@ -543,6 +580,7 @@ td.c { text-align: center; }
       <li>The outcome asks students to state definitions. The assessment asks them to use those definitions to audit and judge an argument, which shows the understanding behind the statement.</li>
       <li>Integrity is built into the design. AI use is the object of study in Stage 1, and Stages 2 and 3 are AI-free. Transcripts must be unedited. The lemma is new, so there is no correct review to copy.</li>
       <li>Every student both writes a review and receives one, so feedback runs in both directions.</li>
+      <li>AI tools change quickly, so the Stage 1 prompt is dated and re-tested every term. See the note under the prompt.</li>
     </ul>
   </div>
 
@@ -598,6 +636,7 @@ Scheme. Fix n &gt;= 3. The message, key, and ciphertext spaces are all {0,1}^n.
 
 Lemma. This scheme is perfectly secret.</pre>
       </div>
+      <p class="note"><span class="label">Note on the prompt.</span> This prompt was written and tested in Fall 2026 against the AI tools available at that time, which produced the intended flawed proof. AI tools improve quickly, and newer versions may correct the lemma instead of proving it. Before each term, I re-test the prompt and adjust it, for example by asking openly for a proof that contains a subtle error, so that every student has a flawed proof to referee. If a tool still argues that the lemma is false, the assessment still works: the reviewer audits that argument instead, as step 3 above describes.</p>
     </div>
   </details>
   <details>
